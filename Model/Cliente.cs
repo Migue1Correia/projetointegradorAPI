@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using projetointegradorAPI.Enum;
+using System.ComponentModel.DataAnnotations;
 
 namespace projetointegradorAPI.Model
 {
@@ -13,16 +14,23 @@ namespace projetointegradorAPI.Model
         [EmailAddress(ErrorMessage = "O email deve ser um endereço de email válido")]
         public string Email { get; set; } = string.Empty;
 
+        public TipoUsuario TipoUsuario { get; set; }
+
         [Required(ErrorMessage = "CPF obrigatório")]
         [StringLength(14, ErrorMessage = "O CPF deve conter 14 caracteres no formato XXX.XXX.XXX-XX")]
         [RegularExpression(@"^\d{3}\.\d{3}\.\d{3}-\d{2}$", ErrorMessage = "O CPF deve estar no formato XXX.XXX.XXX-XX")]
-        public string CPF { get; set; } = string.Empty;
+        public string Documento { get; set; } = string.Empty;
+
+        public string Telefone { get; set; } = string.Empty;
 
         public DateTime DataCadastro { get; set; }
         public bool Ativo { get; set; } // Define o cliente como ativo por padrão
+        
 
+        [StringLength(8, ErrorMessage = "Senha deve conter 08 caracter")]
+        public string Senha { get; set; } = string.Empty;
 
-        List<Endereco> Enderecos { get; set; } = [];
+        public List<Endereco> Enderecos { get; set; } = [];
 
         public Cliente()
         {

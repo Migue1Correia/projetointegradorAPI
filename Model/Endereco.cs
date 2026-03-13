@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using projetointegradorAPI.Enum;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
@@ -8,6 +9,8 @@ namespace projetointegradorAPI.Model
     {
         [Key]
         public int Id { get; set; }
+        [Required(ErrorMessage = "Campo obrigatório")]
+        public TipoEndereco TipoEndereco { get; set; } // Propriedade para armazenar o tipo de endereço (residencial ou comercial)
 
         [Required(ErrorMessage = "Campo obrigatório")]
         public string Logradouro { get; set; } = string.Empty;
